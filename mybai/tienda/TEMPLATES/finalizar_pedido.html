@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Finalizar Compra - Mybai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f7f7f7;
+    }
+
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+
+    form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #444;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #3c79f5;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin-top: 20px;
+      border-radius: 5px;
+      width: 100%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #345fd8;
+    }
+
+    .resumen {
+      margin-top: 25px;
+      background-color: #f1f1f1;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    li {
+      padding: 4px 0;
+    }
+
+    .total {
+      font-weight: bold;
+      text-align: right;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Finalizar Compra</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+    
+    <div class="resumen">
+      <h3>🛒 Resumen del carrito</h3>
+      <ul>
+        {% for item in carrito_items %}
+          <li>{{ item.producto.nombre }} — {{ item.cantidad }} × ${{ item.producto.precio }}</li>
+        {% empty %}
+          <li>No hay productos en el carrito</li>
+        {% endfor %}
+      </ul>
+      <p class="total">Total: ${{ total }}</p>
+    </div>
+
+    <label>Dirección:</label>
+    <input type="text" name="direccion" placeholder="Calle 123 #45" required>
+
+    <label>Teléfono:</label>
+    <input type="text" name="telefono" placeholder="3001234567" required>
+
+    <button type="submit">Confirmar pedido</button>
+  </form>
+</body>
+</html>
